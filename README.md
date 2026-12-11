@@ -18,3 +18,7 @@ ALTER USER 'sua_matricula'@'%' IDENTIFIED BY 'nova_senha';
 ```
 
 Cada usuário tem permissão para criar e remover bancos de dados cujo nome começa com sua matrícula seguida de um `_`. Por exemplo, o usuário de matrícula `123456` tem permissão para criar bancos de dados que comecem com o nome `123456_`, como `123456_lista_01` ou `123456_prova_final`, e assim por diante.
+
+## MySQL na sua máquina com Docker
+
+Para estudar fora do campus, ou se preferir ter um servidor só seu, você pode rodar o MySQL no seu próprio computador com Docker. O guia [Python + MySQL com Docker Compose](python/guia-python-mysql-docker/README.md) mostra como subir o MySQL com Docker Compose e conectar um programa Python a ele, usando como exemplo um pequeno sistema de biblioteca.

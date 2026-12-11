@@ -6,14 +6,15 @@ with (
     ) as conexao,
     conexao.cursor() as c,
 ):
-    nome = input("Digite o nome: ")
+    nome_entrada = input("Digite o nome: ")
 
-    c.execute("select * from pessoa where nome like %s", (f"%{nome}%",))
+    c.execute("select * from pessoa where nome like %s", (f"%{nome_entrada}%",))
     tabela = c.fetchall()
 
     for linha in tabela:
+        id_pessoa, cpf, rg, nome = linha
         print("-" * 20)
-        print("ID:", linha[0])
-        print("CPF:", linha[1])
-        print("RG:", linha[2])
-        print("Nome:", linha[3])
+        print("ID:", id_pessoa)
+        print("CPF:", cpf)
+        print("RG:", rg)
+        print("Nome:", nome)

@@ -6,16 +6,17 @@ with (
     ) as conexao,
     conexao.cursor() as c,
 ):
-    cpf = input("Digite o CPF: ")
+    cpf_entrada = input("Digite o CPF: ")
 
-    c.execute("select * from pessoa where cpf = %s", (cpf,))
+    c.execute("select * from pessoa where cpf = %s", (cpf_entrada,))
     linha = c.fetchone()
 
     if linha:
+        id_pessoa, cpf, rg, nome = linha
         print("-" * 20)
-        print("ID:", linha[0])
-        print("CPF:", linha[1])
-        print("RG:", linha[2])
-        print("Nome:", linha[3])
+        print("ID:", id_pessoa)
+        print("CPF:", cpf)
+        print("RG:", rg)
+        print("Nome:", nome)
     else:
         print("CPF não encontrado!")

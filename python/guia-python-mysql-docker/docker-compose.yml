@@ -1,0 +1,20 @@
+services:
+  mysql:
+    image: mysql:26
+    environment:
+      MYSQL_ROOT_PASSWORD: "123456"
+      MYSQL_DATABASE: biblioteca
+      LANG: C.UTF-8
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - dados_mysql:/var/lib/mysql
+      - ./sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent" ]
+      interval: 10s
+      start_period: 60s
+      start_interval: 1s
+
+volumes:
+  dados_mysql:
